@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Nur auf GitHub: Forgejo führt .github/workflows ebenfalls aus, hat aber keine Pages-Actions.
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
